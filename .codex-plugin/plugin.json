@@ -1,0 +1,26 @@
+{
+  "name": "codex-shadow-mind",
+  "version": "0.2.0",
+  "description": "Persistent, configurable Shadow Minds for Codex",
+  "author": {
+    "name": "Tsj-101"
+  },
+  "homepage": "https://github.com/Tsj-101/codex-shadow-mind",
+  "repository": "https://github.com/Tsj-101/codex-shadow-mind",
+  "license": "MIT",
+  "keywords": ["codex", "agent", "review", "multi-agent"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Codex Shadow Mind",
+    "shortDescription": "Run persistent, isolated reviewers before a task finishes.",
+    "longDescription": "Codex Shadow Mind keeps a sanitized session trajectory, selects independent read-only reviewers, and returns concrete findings to the main task at the Stop hook.",
+    "developerName": "Tsj-101",
+    "category": "Productivity",
+    "capabilities": ["Read", "Hooks", "Multi-agent"],
+    "defaultPrompt": [
+      "Initialize Codex Shadow Mind for this workspace.",
+      "Show my Shadow Mind configuration.",
+      "Add an architecture review Shadow Mind."
+    ]
+  }
+}

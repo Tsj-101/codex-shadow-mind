@@ -1,0 +1,42 @@
+{
+  "description": "Capture a sanitized trajectory and run independent completion reviewers.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$PLUGIN_ROOT/scripts/shadow_mind.py\" hook user-prompt",
+            "commandWindows": "python \"%PLUGIN_ROOT%\\scripts\\shadow_mind.py\" hook user-prompt",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$PLUGIN_ROOT/scripts/shadow_mind.py\" hook post-tool",
+            "commandWindows": "python \"%PLUGIN_ROOT%\\scripts\\shadow_mind.py\" hook post-tool",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$PLUGIN_ROOT/scripts/shadow_mind.py\" hook stop",
+            "commandWindows": "python \"%PLUGIN_ROOT%\\scripts\\shadow_mind.py\" hook stop",
+            "statusMessage": "Running Shadow Mind review",
+            "timeout": 600
+          }
+        ]
+      }
+    ]
+  }
+}
